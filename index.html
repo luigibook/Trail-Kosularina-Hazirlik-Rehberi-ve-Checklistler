@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Trail Yarışı - Pratik Hazırlık Rehberi | Ümit Emre Erdoğan</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-color: #4ade80;
+        --secondary-color: #10b981;
+        --background-dark: #0f172a;
+        --background-card: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --border-color: #334155;
+        --accent-color: #f59e0b;
+        --danger-color: #ef4444;
+        --warning-color: #f97316;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background: linear-gradient(135deg, var(--background-dark) 0%, #1a202c 100%);
+        min-height: 100vh;
+        padding-top: 80px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Navigation */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+        z-index: 1000;
+        padding: 1rem 0;
+      }
+
+      .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-menu a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-menu a:hover {
+        color: var(--primary-color);
+      }
+
+      /* Header Section */
+      .header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 0;
+      }
+
+      .author-info {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        font-weight: 500;
+        margin-bottom: 1rem;
+        opacity: 0.8;
+      }
+
+      .subtitle {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 1rem;
+        font-style: italic;
+      }
+
+      /* Health Warning */
+      .health-warning {
+        background: linear-gradient(135deg, var(--danger-color), #dc2626);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin: 2rem auto;
+        max-width: 800px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px rgba(239, 68, 68, 0.3);
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      .health-warning h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      h2 {
+        font-size: 2rem;
+        font-weight: 600;
+        margin: 3rem 0 1.5rem 0;
+        color: var(--primary-color);
+        position: relative;
+        padding-left: 1rem;
+      }
+
+      h2::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        border-radius: 2px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 2rem 0 1rem 0;
+        color: var(--text-primary);
+      }
+
+      h4 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 1.5rem 0 0.75rem 0;
+        color: var(--secondary-color);
+      }
+
+      p {
+        margin-bottom: 1rem;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        line-height: 1.7;
+      }
+
+      ul,
+      ol {
+        margin-bottom: 1rem;
+        padding-left: 1.5rem;
+      }
+
+      li {
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      /* Interactive Checkboxes */
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0.75rem 0;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: background-color 0.2s ease;
+        cursor: pointer;
+      }
+
+      .checkbox-item:hover {
+        background-color: rgba(74, 222, 128, 0.1);
+      }
+
+      .checkbox-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary-color);
+        cursor: pointer;
+      }
+
+      .checkbox-item label {
+        cursor: pointer;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.5;
+        flex: 1;
+      }
+
+      .section {
+        margin-bottom: 4rem;
+        background: var(--background-card);
+        border-radius: 16px;
+        padding: 2rem;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      .section:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+
+      .subsection {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .checklist {
+        background: linear-gradient(135deg, rgba(74, 222, 128, 0.1), rgba(16, 185, 129, 0.05));
+        border: 1px solid rgba(74, 222, 128, 0.2);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .checklist::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+      }
+
+      .checklist-title {
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .time-schedule {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.05));
+        border: 1px solid rgba(245, 158, 11, 0.2);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+      }
+
+      .important-note {
+        background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(194, 65, 12, 0.05));
+        border: 1px solid rgba(249, 115, 22, 0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        font-style: italic;
+        position: relative;
+      }
+
+      .important-note::before {
+        content: '⚠️';
+        font-size: 1.5rem;
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+      }
+
+      .trail-tip {
+        background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), rgba(16, 185, 129, 0.1));
+        border: 1px solid rgba(74, 222, 128, 0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        position: relative;
+      }
+
+      .trail-tip::before {
+        content: '💡';
+        font-size: 1.5rem;
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+        background: var(--background-card);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border-color);
+        padding: 1rem;
+        text-align: left;
+      }
+
+      th {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        font-weight: 600;
+      }
+
+      td {
+        color: var(--text-secondary);
+      }
+
+      .vs-comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .vs-item {
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .vs-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+
+      .vs-trail {
+        background: linear-gradient(135deg, rgba(74, 222, 128, 0.1), rgba(16, 185, 129, 0.05));
+        border-color: var(--primary-color);
+      }
+
+      .vs-road {
+        background: linear-gradient(135deg, rgba(148, 163, 184, 0.1), rgba(100, 116, 139, 0.05));
+        border-color: var(--text-secondary);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+
+      /* Scroll Progress Bar */
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        z-index: 1001;
+        transition: width 0.1s ease;
+      }
+
+      /* Hamburger Menu Styles */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 4px;
+        z-index: 1001;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background-color: var(--text-primary);
+        margin: 3px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+        z-index: 999;
+        padding: 1rem 0;
+      }
+
+      .mobile-menu.active {
+        display: block;
+        animation: slideDown 0.3s ease-out;
+      }
+
+      .mobile-menu ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .mobile-menu li {
+        text-align: center;
+        margin: 0.5rem 0;
+      }
+
+      .mobile-menu a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1.1rem;
+        display: block;
+        padding: 0.75rem;
+        transition: color 0.3s ease;
+      }
+
+      .mobile-menu a:hover {
+        color: var(--primary-color);
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Checkbox Counter */
+      .checkbox-counter {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 1rem;
+        border-radius: 50px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        font-weight: 600;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 120px;
+        justify-content: center;
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      .counter-icon {
+        font-size: 1.2rem;
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        body {
+          padding-top: 70px;
+        }
+        
+        .container {
+          padding: 0 15px;
+        }
+        
+        .nav-menu {
+          display: none;
+        }
+        
+        .hamburger {
+          display: flex;
+        }
+        
+        h1 {
+          font-size: 2rem;
+        }
+        
+        h2 {
+          font-size: 1.5rem;
+        }
+        
+        .vs-comparison {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        
+        .section {
+          padding: 1.5rem;
+          margin-bottom: 2rem;
+        }
+        
+        .subsection {
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <div class="progress-bar"></div>
+    
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-logo">🏔️ Ultra Patika Rehberi</div>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#giris">Giriş</a></li>
+          <li><a href="#hazirlik">Hazırlık</a></li>
+          <li><a href="#yaris-gunu">Yarış Günü</a></li>
+          <li><a href="#yaris-sirasi">Yarış Sırası</a></li>
+          <li><a href="#yaris-sonrasi">Yarış Sonrası</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="mobile-menu">
+      <ul>
+        <li><a href="#giris">Giriş</a></li>
+        <li><a href="#hazirlik">Hazırlık</a></li>
+        <li><a href="#yaris-gunu">Yarış Günü</a></li>
+        <li><a href="#yaris-sirasi">Yarış Sırası</a></li>
+        <li><a href="#yaris-sonrasi">Yarış Sonrası</a></li>
+      </ul>
+    </div>
+
+    <div class="checkbox-counter">
+      <span class="counter-icon">✅</span>
+      <span id="counter-text">0/211</span>
+    </div>
+
+    <div class="container">
+      <header class="header">
+        <div class="author-info">Hazırlayan: Ümit Emre Erdoğan</div>
+        <h1>ULTRA PATİKA YARIŞI - PRATİK HAZIRLIK REHBERİ</h1>
+        <div class="subtitle">Deneyimli bir patika koşucusu tarafından yılların deneyimi ve araştırmaları ile hazırlanmıştır</div>
+      </header>
+
+      <div class="health-warning">
+        <h3>⚠️ Önemli Sağlık Uyarısı</h3>
+        <p>Patika koşuları doğası gereği sağlık ve yaşamsal riskler içermektedir. Bu rehber bilgilendirme amaçlıdır ve katılımcılar bu riskleri kabul ederek yarışlara katıldıklarını beyan ederler.</p>
+      </div>
+
+    <div class="section" id="giris" style="">
+      <h2>🏔️ GİRİŞ - PATİKA KOŞUSU vs YOL KOŞUSU FARKLARI</h2>
+
+      <p>
+        Ultra Patika koşuları, yol koşularından temelde farklı yaklaşımlar gerektiren zorlu doğa sporlarıdır. Bu
+        farklılıkları anlamak, başarılı bir yarış deneyimi için kritiktir.
+      </p>
+
+      <h3>Temel Farklar</h3>
+
+      <div class="vs-comparison">
+        <div class="vs-item vs-trail">
+          <h4>🏔️ PATİKA KOŞUSU</h4>
+          <ul>
+            <li>Değişken arazi (toprak, kaya, çakıl)</li>
+            <li>Sürekli rakım değişimi</li>
+            <li>Navigasyon gerekliliği</li>
+            <li>Değişken tempo zorunluluğu</li>
+            <li>Özel güvenlik ekipmanı</li>
+            <li>Doğa koşullarına bağımlılık</li>
+            <li>Kendi kendine yeterlik</li>
+          </ul>
+        </div>
+
+        <div class="vs-item vs-road">
+          <h4>🛣️ YOL KOŞUSU</h4>
+          <ul>
+            <li>Standart asfalt/beton zemin</li>
+            <li>Sabit rakım seviyesi</li>
+            <li>Belirli rota</li>
+            <li>Sabit tempo mümkün</li>
+            <li>Minimal ekipman</li>
+            <li>Kontrollü çevre koşulları</li>
+            <li>Destek istasyonları</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="trail-tip">
+        <strong>🎯 Patika Koşusu Temel Prensibi:</strong> Tempo yerine efor seviyesini takip edin. Yokuşta yürümek,
+        inişte yavaşlamak ve teknik bölümlerde dikkatli olmak patika koşusunun doğal parçasıdır.
+      </div>
+
+      <h3>Patika Koşusunun Özel Gereklilikleri</h3>
+
+      <h4>1. Arazi Adaptasyonu</h4>
+      <ul>
+        <li><strong>Çoklu zemin türleri:</strong> Kuru toprak, ıslak kaya, gevşek çakıl, kök ve taş</li>
+        <li><strong>Sürekli denge ayarı:</strong> Propriyoception ve reaktif denge</li>
+        <li><strong>Ayak yerleştirme:</strong> Her adımda optimal ayak konumu seçimi</li>
+        <li><strong>Traction yönetimi:</strong> Kayma ve düşme riskini minimize etme</li>
+      </ul>
+
+      <h4>2. Rakım Etkisi</h4>
+      <ul>
+        <li><strong>Oksijen seviyesi:</strong> 2000m+ yüksekliklerde performans düşüşü</li>
+        <li><strong>Hava basıncı:</strong> Solunum ve kalp ritmi değişiklikleri</li>
+        <li><strong>Sıcaklık değişimi:</strong> Rakım başına 6.5°C düşüş</li>
+        <li><strong>UV maruziyeti:</strong> Yüksekte güneş yanığı riski</li>
+      </ul>
+
+      <h4>3. Navigasyon Zorunluluğu</h4>
+      <ul>
+        <li><strong>Yol bulma:</strong> İşaretlemeleri takip etme becerisi</li>
+        <li><strong>Harita okuma:</strong> Topografik harita anlayışı</li>
+        <li><strong>GPS kullanımı:</strong> Elektronik navigasyon araçları</li>
+        <li><strong>Referans noktası tanıma:</strong> Doğal referans noktaları</li>
+      </ul>
+    </div>
+
+    <div class="section" id="hazirlik" style="">
+      <h2>📅 YARIŞTAN BİR HAFTA ÖNCESİ HAZIRLIK</h2>
+
+      <div class="subsection">
+        <h3>Son Parkur Keşfi</h3>
+
+        <div class="checklist">
+          <div class="checklist-title">🗺️ PARKUR KEŞİF KONTROL LİSTESİ</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk1" __gchrome_uniqueid="212"><label for="chk1">Kritik elevation gain/loss bölümlerini belirle</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk2" __gchrome_uniqueid="213"><label for="chk2">Teknik tırmanma (el-ayak kullanımı) gereken bölümler</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk3" __gchrome_uniqueid="214"><label for="chk3">Su kaynağı lokasyonları ve güvenilirliği</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk4" __gchrome_uniqueid="215"><label for="chk4">Barınak noktaları (kötü hava durumu için)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk5" __gchrome_uniqueid="216"><label for="chk5">Gece koşusu için referans noktalarını not al</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk6" __gchrome_uniqueid="217"><label for="chk6">Alternatif rota seçeneklerini araştır</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk7" __gchrome_uniqueid="218"><label for="chk7">Rescue access point'lerini tespit et</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk8" __gchrome_uniqueid="219"><label for="chk8">Hava durumu kalıplarını kontrol et</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk9" __gchrome_uniqueid="220"><label for="chk9">Flora-fauna uyarıları (zehirli bitkiler, yaban hayvanları)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk10" __gchrome_uniqueid="221"><label for="chk10">Gün batımı/gün doğumu zamanlarını hesapla</label></li>
+          </ul>
+        </div>
+
+        <div class="trail-tip">
+          <strong>⚡ Profesyonel İpucu:</strong> Eğer fiziksel keşif yapamıyorsanız, Strava bölümleri, GPX izleri ve yarış
+          raporlarını inceleyerek sanal keşif yapın.
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Patika Koşusu Ekipman Son Kontrolü</h3>
+
+        <div class="checklist">
+          <div class="checklist-title">🎒 EKİPMAN KONTROL LİSTESİ</div>
+
+          <h4>Zorunlu Güvenlik Ekipmanları</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk11" __gchrome_uniqueid="222"><label for="chk11">Kafa lambası + yedek kafa lambası/piller</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk12" __gchrome_uniqueid="223"><label for="chk12">Yansıtıcı acil battaniye</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk13" __gchrome_uniqueid="224"><label for="chk13">Düdük (fırtına düdüğü önerili)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk14" __gchrome_uniqueid="225"><label for="chk14">İlk yardım çantası (kabarcık tedavisi dahil)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk15" __gchrome_uniqueid="226"><label for="chk15">Cep telefonu (su geçirmez kılıf içinde)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk16" __gchrome_uniqueid="227"><label for="chk16">Patika haritası + pusula (GPS yedek)</label></li>
+          </ul>
+
+          <h4>Giyim Sistemi</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk17" __gchrome_uniqueid="228"><label for="chk17">Alt katman (merino yün önerili)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk18" __gchrome_uniqueid="229"><label for="chk18">Yalıtım katmanı (primaloft/kuş tüyü)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk19" __gchrome_uniqueid="230"><label for="chk19">Dış kabuk katmanı (3 katmanlı su geçirmez)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk20" __gchrome_uniqueid="231"><label for="chk20">Patika koşusu ayakkabısı (alışılmış)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk21" __gchrome_uniqueid="232"><label for="chk21">Astar çorap + patika çorabı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk22" __gchrome_uniqueid="233"><label for="chk22">Gaiters (debris protection)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk23" __gchrome_uniqueid="234"><label for="chk23">Patika şapkası + sıcak bere</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk24" __gchrome_uniqueid="235"><label for="chk24">Teknik eldiven + astar eldiven</label></li>
+          </ul>
+
+          <h4>Hidrasyon ve Beslenme</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk25" __gchrome_uniqueid="236"><label for="chk25">Hidrasyon çantası/yeleği (2L+ kapasiteli)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk26" __gchrome_uniqueid="237"><label for="chk26">Su arıtma tableti/filtre</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk27" __gchrome_uniqueid="238"><label for="chk27">Elektrolit poşetleri</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk28" __gchrome_uniqueid="239"><label for="chk28">Enerji jelleri/çiğneme ürünleri</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk29" __gchrome_uniqueid="240"><label for="chk29">Gerçek yiyecek seçenekleri (sandviç, kuruyemiş)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk30" __gchrome_uniqueid="241"><label for="chk30">Acil durum yiyeceği (800+ kcal)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk31" __gchrome_uniqueid="242"><label for="chk31">Yalıtımlı şişe (sıcak içecek için)</label></li>
+          </ul>
+
+          <h4>Teknik Ekipman</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk32" __gchrome_uniqueid="243"><label for="chk32">Yürüyüş bastonları (katlanabilir)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk33" __gchrome_uniqueid="244"><label for="chk33">Microspikes/crampons (buzlu koşullarda)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk34" __gchrome_uniqueid="245"><label for="chk34">Çok amaçlı alet</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk35" __gchrome_uniqueid="246"><label for="chk35">Koli bandı (kabarcık önleme)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk36" __gchrome_uniqueid="247"><label for="chk36">Kafa lambası pilleri (yedek set)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk37" __gchrome_uniqueid="248"><label for="chk37">Çöp torbası (İz Bırakma)</label></li>
+          </ul>
+        </div>
+
+        <div class="checklist">
+          <div class="checklist-title">🔧 EKİPMAN TEST PROTOKOLü</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk38" __gchrome_uniqueid="249"><label for="chk38">Çanta uyumu: Yüklü durumda 1+ saat koşu testi</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk39" __gchrome_uniqueid="250"><label for="chk39">Hidrasyon sistemi: Sızıntı testi + akış hızı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk40" __gchrome_uniqueid="251"><label for="chk40">Ayakkabı: İniş koşusu testi (kabarcık kontrolü)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk41" __gchrome_uniqueid="252"><label for="chk41">Kafa lambası: Pil ömrü + ışık mesafesi</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk42" __gchrome_uniqueid="253"><label for="chk42">Giyim katmanları: Islak koşullar simülasyonu</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk43" __gchrome_uniqueid="254"><label for="chk43">Navigasyon araçları: GPS + yedek sistem</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk44" __gchrome_uniqueid="255"><label for="chk44">Acil durum sinyalleri: Düdük + telefon kapsama alanı</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Beslenme Planı Finalizasyonu</h3>
+
+        <div class="checklist">
+          <div class="checklist-title">🍎 BESİN STRATEJİSİ</div>
+
+          <h4>Karbonhidrat Stratejisi</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk45" __gchrome_uniqueid="256"><label for="chk45">Hedef: 60-90g karbonhidrat/saat</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk46" __gchrome_uniqueid="257"><label for="chk46">Çoklu taşıma sistemi (glikoz + fruktoz)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk47" __gchrome_uniqueid="258"><label for="chk47">Gerçek yiyecek başlangıç zamanı belirleme (genellikle 4+ saat)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk48" __gchrome_uniqueid="259"><label for="chk48">Tat yorgunluğu karşısında çeşitlilik planı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk49" __gchrome_uniqueid="260"><label for="chk49">Gece beslenme stratejisi (kolay sindirimi)</label></li>
+          </ul>
+
+          <h4>Gerçek Yiyecek Seçenekleri</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk50" __gchrome_uniqueid="261"><label for="chk50">Sandviç (beyaz ekmek + fıstık ezmesi &amp; reçel)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk51" __gchrome_uniqueid="262"><label for="chk51">Haşlanmış patates + tuz</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk52" __gchrome_uniqueid="263"><label for="chk52">Muz</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk53" __gchrome_uniqueid="264"><label for="chk53">Tuzlu kuruyemiş/cips</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk54" __gchrome_uniqueid="265"><label for="chk54">Enerji barları (test edilmiş)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk55" __gchrome_uniqueid="266"><label for="chk55">Spor içecekleri (hipertonik değil)</label></li>
+          </ul>
+
+          <h4>Sıvı Alımı Planı</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk56" __gchrome_uniqueid="267"><label for="chk56">Temel seviye: 400-600ml/saat</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk57" __gchrome_uniqueid="268"><label for="chk57">Sıcak koşullarda: 800ml/saat+</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk58" __gchrome_uniqueid="269"><label for="chk58">Elektrolit: 300-700mg sodium/saat</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk59" __gchrome_uniqueid="270"><label for="chk59">Su kaynaklarına göre taşıma kapasitesi</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Tapered Patika Antrenmanı</h3>
+
+        <div class="time-schedule">
+          <h4>📊 7 GÜN TAPER PROGRAMI</h4>
+
+          <table>
+            <tbody><tr>
+              <th>Gün</th>
+              <th>Aktivite</th>
+              <th>Süre</th>
+              <th>Intensity</th>
+            </tr>
+            <tr>
+              <td>H-7</td>
+              <td>Easy patika koşusu</td>
+              <td>60 min</td>
+              <td>Bölge 1-2</td>
+            </tr>
+            <tr>
+              <td>H-6</td>
+              <td>Ekipman test + tepe tekrarları</td>
+              <td>45 min</td>
+              <td>Bölge 2 + 3x5min B3</td>
+            </tr>
+            <tr>
+              <td>H-5</td>
+              <td>Toparlanma koşusu</td>
+              <td>30 min</td>
+              <td>Bölge 1</td>
+            </tr>
+            <tr>
+              <td>H-4</td>
+              <td>Yarış simülasyonu</td>
+              <td>90 min</td>
+              <td>Yarış eforu</td>
+            </tr>
+            <tr>
+              <td>H-3</td>
+              <td>Aktif toparlanma</td>
+              <td>20 min</td>
+              <td>Bölge 1</td>
+            </tr>
+            <tr>
+              <td>H-2</td>
+              <td>Gevşeme koşusu</td>
+              <td>15 min</td>
+              <td>Bölge 1 + 5x30sn adım açma</td>
+            </tr>
+            <tr>
+              <td>H-1</td>
+              <td>Tam dinlenme</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Mental Hazırlık</h3>
+
+        <div class="checklist">
+          <div class="checklist-title">🧠 MENTAL HAZıRLıK</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk60" __gchrome_uniqueid="271"><label for="chk60">Görselleştirme: Zor bölümleri zihinsel olarak geç</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk61" __gchrome_uniqueid="272"><label for="chk61">Mantra belirleme ("Adım adım", "Güçlü ve sakin")</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk62" __gchrome_uniqueid="273"><label for="chk62">Beklenmedik durum planı: Sorunlar için A, B, C planları</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk63" __gchrome_uniqueid="274"><label for="chk63">Tempo stratejisi netleştirme</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk64" __gchrome_uniqueid="275"><label for="chk64">Yarışı bırakma kriterleri belirleme (güvenlik)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk65" __gchrome_uniqueid="276"><label for="chk65">Destek ekibi ile iletişim planı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk66" __gchrome_uniqueid="277"><label for="chk66">Yarış sonrası kutlama planı</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="yaris-gunu" style="">
+      <h2>🌅 YARIŞ ÖNCESİ GÜN</h2>
+
+      <div class="subsection">
+        <h3>Yarış Sabahı Rutini</h3>
+
+        <div class="time-schedule">
+          <h4>⏰ SABAH PROGRAMI (07:00 start için)</h4>
+
+          <strong>04:30 - Uyanma</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk67" __gchrome_uniqueid="278"><label for="chk67">Yumuşak alarm (adrenalin zirvesini önle)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk68" __gchrome_uniqueid="279"><label for="chk68">5 dakika esneme + nefes alma</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk69" __gchrome_uniqueid="280"><label for="chk69">Banyo</label></li>
+          </ul>
+
+          <strong>04:45 - Kahvaltı</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk70" __gchrome_uniqueid="281"><label for="chk70">Sadece tanıdık yiyecekler</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk71" __gchrome_uniqueid="282"><label for="chk71">300-500 kcal hedef</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk72" __gchrome_uniqueid="283"><label for="chk72">Düşük lifli, orta karbonhidrat</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk73" __gchrome_uniqueid="284"><label for="chk73">Kafein (normal miktarda)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk74" __gchrome_uniqueid="285"><label for="chk74">16-20 oz sıvı</label></li>
+          </ul>
+
+          <strong>05:30 - Ekipman Son Kontrolü</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk75" __gchrome_uniqueid="286"><label for="chk75">Pack loaded + weight check</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk76" __gchrome_uniqueid="287"><label for="chk76">All mandatory items</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk77" __gchrome_uniqueid="288"><label for="chk77">Race bib attachment</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk78" __gchrome_uniqueid="289"><label for="chk78">Timing chip</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk79" __gchrome_uniqueid="290"><label for="chk79">Emergency contact info</label></li>
+          </ul>
+
+          <strong>06:00 - Çıkış</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk80" __gchrome_uniqueid="291"><label for="chk80">Yedek zaman için erken</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk81" __gchrome_uniqueid="292"><label for="chk81">Park etme/ulaşım planı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk82" __gchrome_uniqueid="293"><label for="chk82">Hava durumu son kontrolü</label></li>
+          </ul>
+
+          <strong>06:30 - Yarış Alanına Varış</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk83" __gchrome_uniqueid="294"><label for="chk83">Ekipman son ayarları</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk84" __gchrome_uniqueid="295"><label for="chk84">Banyo</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk85" __gchrome_uniqueid="296"><label for="chk85">Isınma (10-15 dk kolay koşu)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk86" __gchrome_uniqueid="297"><label for="chk86">Sosyal medya giriş</label></li>
+          </ul>
+        </div>
+
+        <div class="important-note">
+          <strong>⚠️ Zamanlama Kritik:</strong> Yarış sabahı acele etmeyin. Stresi minimize etmek için her şeyi önceden
+          planlayın ve yedek zaman bırakın.
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Son Dakika Kontrolleri</h3>
+
+        <div class="checklist" style="">
+          <div class="checklist-title">📋 START ÖNCESİ KONTROL</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk87" __gchrome_uniqueid="298"><label for="chk87">Hava durumu güncellemesi + giysi ayarı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk88" __gchrome_uniqueid="299"><label for="chk88">Hidrasyon sistemi doldurma + tat testi</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk89" __gchrome_uniqueid="300"><label for="chk89">İlk beslenme zamanlaması (30-45 dk işareti)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk90" __gchrome_uniqueid="301"><label for="chk90">Saat/GPS ayarı + uydu bağlantısı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk91" __gchrome_uniqueid="302"><label for="chk91">Ekip iletişim planı onayı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk92" __gchrome_uniqueid="303"><label for="chk92">Acil tahliye noktaları incelemesi</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk93" __gchrome_uniqueid="304"><label for="chk93">Yarış direktörü duyuruları</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk94" __gchrome_uniqueid="305"><label for="chk94">Parkur işaretleri açıklaması</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Start Pozisyonlama Stratejisi</h3>
+
+        <div class="trail-tip">
+          <strong>🏃‍♂️ Start Stratejisi:</strong> Patika koşusu start pozisyonu yol koşusundan farklıdır. Dar geçit'leri
+          hesaba katın.
+        </div>
+
+        <div class="checklist">
+          <div class="checklist-title">📍 STRATEJİK POZİSYONLAMA</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk95" __gchrome_uniqueid="306"><label for="chk95">Muhafazakar konumlanma (ilk %30-40)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk96" __gchrome_uniqueid="307"><label for="chk96">First dar geçit'e kadar olan mesafe hesabı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk97" __gchrome_uniqueid="308"><label for="chk97">Geçme fırsatlarını belirleme</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk98" __gchrome_uniqueid="309"><label for="chk98">Adrenalin kontrolü - planlı efor seviyesi</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk99" __gchrome_uniqueid="310"><label for="chk99">First kontrol ve beslenme noktasına kadar tempo</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Mental Fokus Teknikleri</h3>
+
+        <div class="checklist">
+          <div class="checklist-title">🎯 MENTAL FOKüS</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk100" __gchrome_uniqueid="311"><label for="chk100">Derin nefes alma egzersizleri (4-7-8 kalıbı)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk101" __gchrome_uniqueid="312"><label for="chk101">Pozitif iç konuşma aktivasyonu</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk102" __gchrome_uniqueid="313"><label for="chk102">First kontrol noktasını visualize etme</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk103" __gchrome_uniqueid="314"><label for="chk103">Enerji tasarrufu zihniyeti</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk104" __gchrome_uniqueid="315"><label for="chk104">"Sonuçtan çok sürece odaklanma" odağı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk105" __gchrome_uniqueid="316"><label for="chk105">Destek ağını zihinsel aktivasyon</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="yaris-sirasi" style="">
+      <h2>🏃‍♂️ YARIŞ SIRASI STRATEJİLER</h2>
+
+      <div class="subsection">
+        <h3>Patika Koşusu Tempo Yönetimi</h3>
+
+        <div class="important-note">
+          <strong>🎯 Temel Prensip:</strong> Patika koşusunda tempo değil, efor seviyesini takip edin. RPE (Algılanan
+          Efor Derecesi) ve kalp ritmi önemli metriklerdir.
+        </div>
+
+        <h4>Efor Bazlı Tempo Yönetimi</h4>
+        <table>
+          <tbody><tr>
+            <th>Arazi Tipi</th>
+            <th>Efor Seviyesi</th>
+            <th>Strateji</th>
+            <th>Kalp Ritmi Bölgesi</th>
+          </tr>
+          <tr>
+            <td>Yokuş (&gt;5%)</td>
+            <td>Orta-Zor</td>
+            <td>Gerekirse yürüyüş</td>
+            <td>Bölge 2-3</td>
+          </tr>
+          <tr>
+            <td>Düz/Inişli</td>
+            <td>Orta</td>
+            <td>Sürdürülebilir ritim</td>
+            <td>Bölge 2</td>
+          </tr>
+          <tr>
+            <td>Teknik arazi</td>
+            <td>Değişken</td>
+            <td>Öncelik güvenlik</td>
+            <td>Bölge 1-3</td>
+          </tr>
+          <tr>
+            <td>İniş</td>
+            <td>Kontrollü</td>
+            <td>Kas koruma</td>
+            <td>Bölge 1-2</td>
+          </tr>
+        </tbody></table>
+
+        <div class="trail-tip">
+          <strong>💡 Patika Yürüyüş Kuralı:</strong> %15+ eğimde ve kalp atışınız Bölge 4'e çıktığında yürümek daha
+          efficient'tir.
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Teknik Arazi Geçiş Teknikleri</h3>
+
+        <h4>🧗‍♂️ Yokuş/Tırmanma Tekniği</h4>
+        <div class="checklist">
+          <div class="checklist-title">TIRMANıŞ STRATEJİSİ</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk106" __gchrome_uniqueid="317"><label for="chk106">Kısaltılmış adım, daha yüksek kadans</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk107" __gchrome_uniqueid="318"><label for="chk107">İleri eğilme, kollarla itme</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk108" __gchrome_uniqueid="319"><label for="chk108">Nefes ritmini koruma (2:2 veya 3:3)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk109" __gchrome_uniqueid="320"><label for="chk109">Yürüyüşe geçiş: &gt;%15 eğim veya KR Bölge 4+</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk110" __gchrome_uniqueid="321"><label for="chk110">Yürüyüş bastonlarını verimli kullanma</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk111" __gchrome_uniqueid="322"><label for="chk111">Dinlenme adımı tekniği (dik bölümler)</label></li>
+          </ul>
+        </div>
+
+        <h4>⛰️ İniş/Descend Tekniği</h4>
+        <div class="checklist">
+          <div class="checklist-title">İNİŞ TEKNİĞİ</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk112" __gchrome_uniqueid="323"><label for="chk112">Hafif ileri eğilme, denge için kollar</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk113" __gchrome_uniqueid="324"><label for="chk113">Kısa adımlar, yüksek adım frekansı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk114" __gchrome_uniqueid="325"><label for="chk114">Orta ayak üzerine basma, topuk değil</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk115" __gchrome_uniqueid="326"><label for="chk115">İleriye bakma, aşağı değil</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk116" __gchrome_uniqueid="327"><label for="chk116">Zigzag yolları kullan, düz çizgilerden kaçın</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk117" __gchrome_uniqueid="328"><label for="chk117">Eksantrik yüklenmeyi kontrol et (üst bacak koruması)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk118" __gchrome_uniqueid="329"><label for="chk118">Teknik inişlerde yürü (gevşek kaya, ıslak)</label></li>
+          </ul>
+        </div>
+
+        <h4>🪨 Teknik Arazi Navigasyonu</h4>
+        <div class="checklist">
+          <div class="checklist-title">TEKNİK BÖLÜMLER</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk119" __gchrome_uniqueid="330"><label for="chk119">Üç nokta temas kuralı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk120" __gchrome_uniqueid="331"><label for="chk120">Ağırlık vermeden önce tutunma noktalarını test et</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk121" __gchrome_uniqueid="332"><label for="chk121">2-3 hamle önceden rota planla</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk122" __gchrome_uniqueid="333"><label for="chk122">Elleri denge için kullan, çekme için değil</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk123" __gchrome_uniqueid="334"><label for="chk123">Çantayı vücuda yakın tut</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk124" __gchrome_uniqueid="335"><label for="chk124">Acele etme - akıcı olmak hızlıdır</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Patika Koşusu Kontrol Noktası Stratejileri</h3>
+
+        <div class="trail-tip">
+          <strong>🚰 Kontrol ve Beslenme Noktası Yaklaşımı:</strong> Patika koşusu kontrol ve beslenme noktaları yol koşusundan çok farklıdır. Daha fazla
+          hizmet vardır ama daha uzun süre alabilir.
+        </div>
+
+        <div class="checklist" style="">
+          <div class="checklist-title">🏕️ KONTROL VE BESİN NOKTASI OPTİMİZASYONU</div>
+
+          <h4>Yaklaşım Aşamasi (500m öncesi)</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk125" __gchrome_uniqueid="336"><label for="chk125">Tempo azalt</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk126" __gchrome_uniqueid="337"><label for="chk126">Mevcut durumu zihinsel değerlendir (açlık/susuzluk/yorgunluk)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk127" __gchrome_uniqueid="338"><label for="chk127">İhtiyaç listesini önceliklendir (sıvı alımı/yiyecek/ekipman)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk128" __gchrome_uniqueid="339"><label for="chk128">Ekip konumunu tespit et</label></li>
+          </ul>
+
+          <h4>Kontrol ve Beslenme Noktası Aşaması</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk129" __gchrome_uniqueid="340"><label for="chk129">Hidrasyon: Şişeleri doldur + elektrolit kontrolü</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk130" __gchrome_uniqueid="341"><label for="chk130">Beslenme: Planlı yiyecek + fırsatçı yeme</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk131" __gchrome_uniqueid="342"><label for="chk131">Ekipman: Katman ayarı + kabarcık kontrolü</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk132" __gchrome_uniqueid="343"><label for="chk132">Bilgi: Hava/parkur güncellemeleri</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk133" __gchrome_uniqueid="344"><label for="chk133">Sosyal: Hızlı ekip güncellemesi, uzun kalma</label></li>
+          </ul>
+
+          <h4>Ayrılma Fazı</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk134" __gchrome_uniqueid="345"><label for="chk134">Kademeli hızlanma</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk135" __gchrome_uniqueid="346"><label for="chk135">İlk 10 dakika kolay efor</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk136" __gchrome_uniqueid="347"><label for="chk136">Ritme otur</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk137" __gchrome_uniqueid="348"><label for="chk137">Sonraki kontrol noktası planlaması</label></li>
+          </ul>
+        </div>
+
+        <h4>Kontrol Noktası Zaman Yönetimi</h4>
+        <table>
+          <tbody><tr>
+            <th>Kontrol Noktası Tipi</th>
+            <th>Hedef Süre</th>
+            <th>Maksimum Süre</th>
+            <th>Birincil Görevler</th>
+          </tr>
+          <tr>
+            <td>Sadece su</td>
+            <td>1-2 dk</td>
+            <td>3 dk</td>
+            <td>Doldurma, hızlı atıştırma</td>
+          </tr>
+          <tr>
+            <td>Full destek</td>
+            <td>3-5 dk</td>
+            <td>8 dk</td>
+            <td>Yakıt, ekipman, değerlendirme</td>
+          </tr>
+          <tr>
+            <td>Ekip erişimi</td>
+            <td>5-8 dk</td>
+            <td>12 dk</td>
+            <td>Full ikmal, bakım</td>
+          </tr>
+          <tr>
+            <td>Drop bag</td>
+            <td>8-12 dk</td>
+            <td>15 dk</td>
+            <td>Ekipman değişimi, yiyecek takası</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="subsection">
+        <h3>Patika Koşusu Beslenme (Gerçek Yiyecek Odaklı)</h3>
+
+        <div class="important-note">
+          <strong>🍎 Patika Koşusu Beslenme Farkı:</strong> 6+ saat süren patika koşularında gerçek yiyecekler
+          essential'dır. Sadece gel/sports drink yeterli değil.
+        </div>
+
+        <h4>Faz Bazlı Beslenme Stratejisi</h4>
+        <table>
+          <tbody><tr>
+            <th>Yarış Fazı</th>
+            <th>Süre</th>
+            <th>Birincil Yakıt</th>
+            <th>Örnekler</th>
+          </tr>
+          <tr>
+            <td>Erken</td>
+            <td>0-3 saat</td>
+            <td>Spor beslenmesi</td>
+            <td>Jeller, spor içecekleri, çiğneme ürünleri</td>
+          </tr>
+          <tr>
+            <td>Orta</td>
+            <td>3-8 saat</td>
+            <td>Karma yaklaşım</td>
+            <td>Sandviçler, jeller, gerçek yiyecek</td>
+          </tr>
+          <tr>
+            <td>Geç</td>
+            <td>8+ saat</td>
+            <td>Gerçek yiyecek odaklı</td>
+            <td>Çorba, patates, konfor yiyecekleri</td>
+          </tr>
+          <tr>
+            <td>Gece</td>
+            <td>Değişken</td>
+            <td>Kolay sindirim</td>
+            <td>Aşina tatlar, sıcak yiyecek</td>
+          </tr>
+        </tbody></table>
+
+        <div class="checklist">
+          <div class="checklist-title">🥪 GERÇEK YİYECEK STRATEJİSİ</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk138" __gchrome_uniqueid="349"><label for="chk138">Erken saatlerde kalori alımını öne çek</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk139" __gchrome_uniqueid="350"><label for="chk139">Tat rotasyonu ile tat yorgunluğunu önle</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk140" __gchrome_uniqueid="351"><label for="chk140">Sıcaklık çeşitliliği (soğuk havada sıcak çorba)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk141" __gchrome_uniqueid="352"><label for="chk141">Doku çeşitliliği (sıvı/katı/çiğneme)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk142" __gchrome_uniqueid="353"><label for="chk142">Tuz isteği yönetimi (cips, kuruyemiş)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk143" __gchrome_uniqueid="354"><label for="chk143">Psikolojik destek için konfor yiyecekleri</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk144" __gchrome_uniqueid="355"><label for="chk144">Sindirim sorunları için yedek plan</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Navigasyon ve Güvenlik</h3>
+
+        <div class="checklist">
+          <div class="checklist-title">🧭 NAVİGASYON PRİORİTELERİ</div>
+
+          <h4>Parkur Takibi</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk145" __gchrome_uniqueid="356"><label for="chk145">Patika işaretlerini sürekli takip et</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk146" __gchrome_uniqueid="357"><label for="chk146">GPS izi yedek olarak kullan</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk147" __gchrome_uniqueid="358"><label for="chk147">Yanlış dönüşte: DUR ve geri dön</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk148" __gchrome_uniqueid="359"><label for="chk148">Dönemeçlerde doğrulama yap</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk149" __gchrome_uniqueid="360"><label for="chk149">Diğer koşucuları ikincil referans olarak kullan</label></li>
+          </ul>
+
+          <h4>Güvenlik Protokolleri</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk150" __gchrome_uniqueid="361"><label for="chk150">Hava kötüleşme planı</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk151" __gchrome_uniqueid="362"><label for="chk151">Yaralanma değerlendirme ve tahliye</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk152" __gchrome_uniqueid="363"><label for="chk152">Acil durum sinyali kullanımı (düdük/telefon)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk153" __gchrome_uniqueid="364"><label for="chk153">Yaban hayatı karşılaşma prosedürleri</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk154" __gchrome_uniqueid="365"><label for="chk154">Dere geçiş güvenliği</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk155" __gchrome_uniqueid="366"><label for="chk155">Yıldırım protokolü</label></li>
+          </ul>
+
+          <h4>Gece Koşusu</h4>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk156" __gchrome_uniqueid="367"><label for="chk156">Kafa lambası parlaklığı yönetimi</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk157" __gchrome_uniqueid="368"><label for="chk157">Pil ömrü takibi</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk158" __gchrome_uniqueid="369"><label for="chk158">Yedek ışık kolay erişimde</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk159" __gchrome_uniqueid="370"><label for="chk159">Reflektif işaret görünürlüğü</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk160" __gchrome_uniqueid="371"><label for="chk160">Güvenlik için tempo azaltma</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk161" __gchrome_uniqueid="372"><label for="chk161">Sesli uyarıların kullanımı</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="yaris-sonrasi" style="">
+      <h2>🏁 YARIŞ SONRASI ACİL EYLEMLER</h2>
+
+      <div class="subsection">
+        <h3>Patika Koşusu Yarışı Sonrası Özel Durumlar</h3>
+
+        <div class="important-note">
+          <strong>⚠️ Patika Koşusuna Özgü Riskler:</strong> Patika koşusu yarışları sonrası yol koşularından farklı riskler
+          vardır: hipotermia, dehydration, extreme fatigue, muscle damage.
+        </div>
+
+        <div class="checklist">
+          <div class="checklist-title">🚨 İLK 30 DAKİKA ACİL PROTOKOL</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk162" __gchrome_uniqueid="373"><label for="chk162"><strong>Warmth priority:</strong> Dry clothes + insulation layer</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk163" __gchrome_uniqueid="374"><label for="chk163"><strong>Shelter:</strong> Wind/rain protection</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk164" __gchrome_uniqueid="375"><label for="chk164"><strong>Immediate fuel:</strong> 200-300 kcal easily digestible</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk165" __gchrome_uniqueid="376"><label for="chk165"><strong>Gradual rehydration:</strong> Small sips, not chugging</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk166" __gchrome_uniqueid="377"><label for="chk166"><strong>Medical check:</strong> Self-assessment of injuries</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk167" __gchrome_uniqueid="378"><label for="chk167"><strong>Communication:</strong> Support crew/family notification</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk168" __gchrome_uniqueid="379"><label for="chk168"><strong>Movement:</strong> Avoid complete stillness</label></li>
+          </ul>
+        </div>
+
+        <h4>Patika Koşusuna Özgü Yarış Sonrası Zorluklar</h4>
+
+        <div class="checklist" style="">
+          <div class="checklist-title">🔍 DURUM DEĞERLENDİRMESİ</div>
+
+          <h5>🌡️ Hipotermi Önleme</h5>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk169" __gchrome_uniqueid="380"><label for="chk169">Core temperature maintenance</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk170" __gchrome_uniqueid="381"><label for="chk170">Wet clothing immediate removal</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk171" __gchrome_uniqueid="382"><label for="chk171">Shelter from wind/precipitation</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk172" __gchrome_uniqueid="383"><label for="chk172">Warm beverage consumption</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk173" __gchrome_uniqueid="384"><label for="chk173">Shivering response monitoring</label></li>
+          </ul>
+
+          <h5>💧 Dehidrasyon/Elektrolit Dengesizliği</h5>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk174" __gchrome_uniqueid="385"><label for="chk174">Urine color assessment</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk175" __gchrome_uniqueid="386"><label for="chk175">Gradual fluid replacement</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk176" __gchrome_uniqueid="387"><label for="chk176">Sodium replacement priority</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk177" __gchrome_uniqueid="388"><label for="chk177">Avoid plain water overconsumption</label></li>
+          </ul>
+
+          <h5>🦵 Kas Hasarı Değerlendirmesi</h5>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk178" __gchrome_uniqueid="389"><label for="chk178">Range of motion check</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk179" __gchrome_uniqueid="390"><label for="chk179">Swelling evaluation</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk180" __gchrome_uniqueid="391"><label for="chk180">Pain vs. soreness differentiation</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk181" __gchrome_uniqueid="392"><label for="chk181">Rhabdomyolysis symptoms watch</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Hızlı Toparlanma Protokolü</h3>
+
+        <div class="time-schedule">
+          <h4>⏱️ İLK 6 SAAT TOPARLANMA ZAMANI</h4>
+
+          <strong>0-30 dakika: Acil Faz</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk182" __gchrome_uniqueid="393"><label for="chk182">Core temperature restoration</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk183" __gchrome_uniqueid="394"><label for="chk183">Immediate nutrition (300-500 kcal)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk184" __gchrome_uniqueid="395"><label for="chk184">Hydration initiation</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk185" __gchrome_uniqueid="396"><label for="chk185">Medical issues screening</label></li>
+          </ul>
+
+          <strong>30dk-2 saat: Stabilizasyon Fazı</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk186" __gchrome_uniqueid="397"><label for="chk186">Food intake normalization</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk187" __gchrome_uniqueid="398"><label for="chk187">Shower/cleaning (warm, not hot)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk188" __gchrome_uniqueid="399"><label for="chk188">Foot care (blister treatment)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk189" __gchrome_uniqueid="400"><label for="chk189">Gentle movement maintenance</label></li>
+          </ul>
+
+          <strong>2-6 saat: İlk Toparlanma Fazı</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk190" __gchrome_uniqueid="401"><label for="chk190">First proper meal</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk191" __gchrome_uniqueid="402"><label for="chk191">Sleep preparation</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk192" __gchrome_uniqueid="403"><label for="chk192">Gear cleaning/drying</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk193" __gchrome_uniqueid="404"><label for="chk193">Social sharing/celebration</label></li>
+          </ul>
+        </div>
+
+        <div class="checklist">
+          <div class="checklist-title">🛌 İLK GECE TOPARLANMA</div>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk194" __gchrome_uniqueid="405"><label for="chk194"><strong>Uyku önceliği:</strong> 8-10 saat hedef</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk195" __gchrome_uniqueid="406"><label for="chk195"><strong>Elevasyon:</strong> Bacaklar mümkünse yukarıda</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk196" __gchrome_uniqueid="407"><label for="chk196"><strong>Sıcaklık kontrolü:</strong> Ekstra sıcaklık</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk197" __gchrome_uniqueid="408"><label for="chk197"><strong>Beslenme:</strong> Yatak kenarı atıştırmaları/sıvılar</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk198" __gchrome_uniqueid="409"><label for="chk198"><strong>Banyo erişimi:</strong> Kolay hareketlilik</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk199" __gchrome_uniqueid="410"><label for="chk199"><strong>Ağrı yönetimi:</strong> Gerekirse anti-inflamatuar</label></li>
+          </ul>
+        </div>
+
+        <div class="trail-tip">
+          <strong>🎯 Toparlanma Zihniyeti:</strong> İlk 24-48 saat kritiktir. Vücudunuz aşırı stres'ten toparlanıyor. Sabırlı
+          olun ve toparlanmayı rushing yapmayın.
+        </div>
+
+        <h4>İlk 7 Gün Toparlanma Kontrol Listesi</h4>
+        <div class="checklist" style="">
+          <div class="checklist-title">📅 HAFTALIK TOPARLANMA PLAN</div>
+
+          <strong>Gün 1-2: Tam Dinlenme</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk200" __gchrome_uniqueid="411"><label for="chk200">Koşu yok, sadece hafif yürüyüş</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk201" __gchrome_uniqueid="412"><label for="chk201">Uyku, beslenme, hidrasyona odaklan</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk202"><label for="chk202">Kabarcık bakımı, cilt tedavisi</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk203"><label for="chk203">Hafif esneme</label></li>
+          </ul>
+
+          <strong>Gün 3-4: Aktif Toparlanma</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk204"><label for="chk204">15-20 dk kolay yürüyüş</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk205"><label for="chk205">Yüzme/havuz yürüyüşü (varsa)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk206"><label for="chk206">Foam rolling (hafif basınç)</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk207"><label for="chk207">Beslenmeye devam</label></li>
+          </ul>
+
+          <strong>Gün 5-7: Hareket Dönüşü</strong>
+          <ul>
+            <li class="checkbox-item"><input type="checkbox" id="chk208"><label for="chk208">20-30 dk koşu-yürüyüş kombinasyonları</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk209"><label for="chk209">Vücut sinyallerini dinle</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk210"><label for="chk210">Yoğunluk veya hız yok</label></li>
+            <li class="checkbox-item"><input type="checkbox" id="chk211"><label for="chk211">Uzun vadeli toparlanma planı yap</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="">
+      <h2>🎯 SONUÇ VE ÖZET</h2>
+
+      <p>
+        Ultra Patika yarışları, detaylı hazırlık ve doğru stratejilerle başarılabilecek muhteşem deneyimlerdir. Bu
+        praktik rehber, yarış haftasından başlayarak bitiş çizgisinden sonraki toparlanmaya kadar tüm kritik noktaları
+        kapsıyor.
+      </p>
+
+      <div class="trail-tip">
+        <strong>🏔️ Patika Koşusu Felsefesi:</strong> "Bitiş çizgisine ulaşmak zaten bir zaferdir. Patika koşusu
+        topluluğuna hoş geldiniz!"
+      </div>
+
+      <h3>Ana Prensiplerin Özeti</h3>
+      <ul>
+        <li><strong>Hazırlık:</strong> Keşif, ekipman testleri ve beslenme planlaması</li>
+        <li><strong>Uygulama:</strong> Efor bazlı tempo, etkin kontrol noktası kullanımı, güvenlik öncelikli</li>
+        <li><strong>Toparlanma:</strong> Hızlı ilk bakım, sabırlı uzun vadeli toparlanma</li>
+      </ul>
+
+      <div class="important-note">
+        <strong>Son Not:</strong> Her patika koşucusu kendine özgüdür. Bu rehberi temel alın, kendi deneyimlerinizle
+        kişiselleştirin ve patika koşusu topluluğunun bir parçası olmanın keyfini çıkarın!
+      </div>
+    </div>
+    </div>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Scroll Progress Bar
+        function updateProgressBar() {
+          const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const scrolled = (winScroll / height) * 100;
+          document.querySelector('.progress-bar').style.width = scrolled + '%';
+        }
+
+        window.addEventListener('scroll', updateProgressBar);
+
+        // Smooth Scroll Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+              const offsetTop = targetElement.offsetTop - 80; // Account for fixed navbar
+              window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+              });
+              
+              // Close mobile menu if open
+              const mobileMenu = document.querySelector('.mobile-menu');
+              const hamburger = document.querySelector('.hamburger');
+              if (mobileMenu.classList.contains('active')) {
+                mobileMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+              }
+            }
+          });
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+
+        hamburger.addEventListener('click', function() {
+          this.classList.toggle('active');
+          mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+          if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+          }
+        });
+
+        // Checkbox Management and Counter
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const counterText = document.getElementById('counter-text');
+        const totalCheckboxes = checkboxes.length;
+
+        // Load saved checkbox states
+        function loadCheckboxStates() {
+          checkboxes.forEach(checkbox => {
+            const saved = localStorage.getItem('checkbox_' + checkbox.id);
+            if (saved === 'true') {
+              checkbox.checked = true;
+            }
+          });
+          updateCounter();
+        }
+
+        // Save checkbox state
+        function saveCheckboxState(checkbox) {
+          localStorage.setItem('checkbox_' + checkbox.id, checkbox.checked);
+        }
+
+        // Update counter
+        function updateCounter() {
+          const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+          counterText.textContent = `${checkedCount}/${totalCheckboxes}`;
+          
+          // Add completion animation if all checked
+          if (checkedCount === totalCheckboxes) {
+            document.querySelector('.checkbox-counter').style.animation = 'pulse 1s ease-in-out';
+            setTimeout(() => {
+              document.querySelector('.checkbox-counter').style.animation = '';
+            }, 1000);
+          }
+        }
+
+        // Add event listeners to checkboxes
+        checkboxes.forEach(checkbox => {
+          checkbox.addEventListener('change', function() {
+            saveCheckboxState(this);
+            updateCounter();
+            
+            // Add visual feedback
+            const parent = this.closest('.checkbox-item');
+            if (parent) {
+              if (this.checked) {
+                parent.style.backgroundColor = 'rgba(74, 222, 128, 0.2)';
+                parent.style.transition = 'background-color 0.3s ease';
+              } else {
+                parent.style.backgroundColor = '';
+              }
+            }
+          });
+        });
+
+        // Initialize
+        loadCheckboxStates();
+
+        // Add keyboard navigation for accessibility
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+          }
+        });
+
+        // Add hover effects to interactive elements
+        const interactiveElements = document.querySelectorAll('.section, .checklist, .trail-tip');
+        interactiveElements.forEach(element => {
+          element.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+          });
+          
+          element.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+          });
+        });
+
+        // Initialize counter display
+        updateCounter();
+      });
+    </script>
+  
+</body></html>
